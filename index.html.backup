@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Majimoto · Smart Car Wash Kenya</title>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+
+      /* Warm, earthy Kenyan palette — minimal white, rich terracotta & deep teal */
+      :root {
+        --deep-earth: #2b3a3a; /* deep teal-brown like rich soil */
+        --warm-clay: #c44536; /* terracotta — Kenyan clay */
+        --sunset-orange: #e27d5e; /* warm amber sunset */
+        --savanna-gold: #f4b393; /* soft gold - acacia tones */
+        --leaf-green: #4a7a6e; /* muted green — baobab leaves */
+        --cream-light: #fcf8f0; /* not white, warm cream */
+        --storm-gray: #5a5f5f; /* neutral for text */
+        --shadow: rgba(0, 0, 0, 0.06) 0px 10px 30px -8px;
+      }
+
+      body {
+        background: #f5efe6; /* warm parchment background */
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      /* main app card — figma-style depth */
+      .carwash-app {
+        max-width: 1300px;
+        width: 100%;
+        background: var(--cream-light);
+        border-radius: 2.5rem;
+        box-shadow:
+          var(--shadow),
+          0 20px 40px -12px rgba(196, 69, 54, 0.12);
+        overflow: hidden;
+        border: 1px solid rgba(196, 69, 54, 0.08);
+      }
+
+      /* ===== ANIMATED WAVE HEADER ===== */
+      .hero-section {
+        background: linear-gradient(115deg, var(--deep-earth) 0%, #1f2e2e 100%);
+        padding: 2rem 2.5rem 1.5rem 2.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* animated wave effect (water flow) */
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 18px;
+        background: repeating-linear-gradient(
+          45deg,
+          var(--warm-clay) 0px,
+          var(--warm-clay) 12px,
+          var(--sunset-orange) 12px,
+          var(--sunset-orange) 24px
+        );
+        opacity: 0.5;
+        animation: flowWave 18s linear infinite;
+      }
+
+      @keyframes flowWave {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 80px 0;
+        }
+      }
+
+      /* logo + name row */
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      .logo-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--savanna-gold);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* organic water drop shape */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--deep-earth);
+        font-size: 2rem;
+        box-shadow: 0 8px 18px -6px #00000030;
+        animation: gentleFloat 4s ease-in-out infinite;
+      }
+
+      @keyframes gentleFloat {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      .brand-text h1 {
+        color: white;
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .brand-text p {
+        color: var(--savanna-gold);
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .brand-text p i {
+        color: var(--sunset-orange);
+      }
+
+      /* stats banner */
+      .stats-row {
+        display: flex;
+        gap: 2.5rem;
+        color: white;
+        margin-top: 1rem;
+        position: relative;
+        z-index: 2;
+        flex-wrap: wrap;
+      }
+
+      .stat-bubble {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(8px);
+        padding: 0.6rem 1.6rem;
+        border-radius: 60px;
+        border: 1px solid rgba(244, 179, 147, 0.3);
+        font-size: 0.95rem;
+      }
+
+      .stat-bubble i {
+        color: var(--savanna-gold);
+        margin-right: 0.5rem;
+      }
+
+      /* MAIN CONTENT GRID */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 1.8rem;
+        padding: 2rem 2.5rem;
+      }
+
+      /* ===== SERVICE CARDS (FIGMA STYLE) ===== */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin-bottom: 1.3rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.5rem;
+        font-weight: 570;
+        color: var(--deep-earth);
+        letter-spacing: -0.01em;
+      }
+
+      .title-icon {
+        background: var(--warm-clay);
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .service-card {
+        background: white;
+        border-radius: 1.8rem;
+        padding: 1.4rem 1rem 1.2rem 1rem;
+        box-shadow: 0 4px 16px #00000008;
+        transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+        border: 1px solid #ede5d9;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--sunset-orange);
+        box-shadow: 0 20px 24px -14px rgba(196, 69, 54, 0.25);
+      }
+
+      /* selected state */
+      .service-card.selected {
+        border: 2px solid var(--warm-clay);
+        background: #fef9f5;
+      }
+
+      .service-card.selected::before {
+        content: "✓";
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        color: var(--warm-clay);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .service-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--cream-light);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--warm-clay);
+        margin-bottom: 1rem;
+      }
+
+      .service-name {
+        font-weight: 650;
+        color: var(--deep-earth);
+        margin-bottom: 0.2rem;
+      }
+
+      .service-price {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--leaf-green);
+      }
+
+      .service-price small {
+        font-size: 0.8rem;
+        font-weight: 400;
+        color: var(--storm-gray);
+        margin-left: 0.2rem;
+      }
+
+      .service-desc {
+        font-size: 0.75rem;
+        color: var(--storm-gray);
+        margin-top: 0.4rem;
+      }
+
+      /* ===== BOOKING PANEL ===== */
+      .booking-panel {
+        background: #fefcf9;
+        border-radius: 2rem;
+        padding: 1.8rem;
+        border: 1px solid #ece1d7;
+        box-shadow: 0 10px 25px -15px rgba(0, 0, 0, 0.2);
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.8rem;
+      }
+
+      .panel-header h3 {
+        color: var(--deep-earth);
+        font-weight: 600;
+      }
+
+      .badge {
+        background: var(--leaf-green);
+        color: white;
+        padding: 0.3rem 1rem;
+        border-radius: 40px;
+        font-size: 0.75rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.4rem;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--deep-earth);
+        margin-bottom: 0.3rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1.5px solid #e5d9ce;
+        border-radius: 60px;
+        font-size: 0.95rem;
+        background: white;
+        transition: all 0.15s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--warm-clay);
+        box-shadow: 0 0 0 4px #f3d9ce;
+      }
+
+      /* time slots */
+      .time-slots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1rem 0 0.5rem;
+      }
+
+      .time-slot {
+        padding: 0.6rem 1.2rem;
+        background: white;
+        border: 1.5px solid #e5d9ce;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--deep-earth);
+        cursor: pointer;
+        transition: all 0.1s;
+      }
+
+      .time-slot:hover {
+        border-color: var(--sunset-orange);
+        background: #fff3ed;
+      }
+
+      .time-slot.selected-slot {
+        background: var(--warm-clay);
+        border-color: var(--warm-clay);
+        color: white;
+      }
+
+      /* booking summary */
+      .booking-summary {
+        background: #f3eae1;
+        border-radius: 1.5rem;
+        padding: 1.2rem 1.2rem 0.8rem 1.2rem;
+        margin: 1.5rem 0 1.2rem;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.8rem;
+        color: var(--deep-earth);
+      }
+
+      .summary-total {
+        border-top: 2px dashed var(--sunset-orange);
+        padding-top: 0.8rem;
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--warm-clay);
+      }
+
+      .book-btn {
+        width: 100%;
+        background: var(--warm-clay);
+        border: none;
+        color: white;
+        padding: 1rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: 1px solid #b33a2c;
+        box-shadow: 0 10px 22px -12px var(--warm-clay);
+        margin-top: 0.8rem;
+      }
+
+      .book-btn:hover {
+        background: #a83226;
+        transform: scale(0.99);
+      }
+
+      /* cashout section */
+      .cashout-section {
+        margin-top: 1.8rem;
+        padding-top: 1.2rem;
+        border-top: 2px solid #eeded1;
+      }
+
+      .cashout-btn {
+        background: transparent;
+        border: 2px solid var(--leaf-green);
+        color: var(--leaf-green);
+        padding: 0.9rem;
+        border-radius: 60px;
+        font-weight: 600;
+        width: 100%;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+      }
+
+      .cashout-btn:hover {
+        background: var(--leaf-green);
+        color: white;
+      }
+
+      /* recent bookings list */
+      .recent-list {
+        list-style: none;
+        margin-top: 0.8rem;
+      }
+
+      .recent-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #efe1d6;
+      }
+
+      .recent-item span i {
+        color: var(--leaf-green);
+        width: 20px;
+        margin-right: 0.3rem;
+      }
+
+      /* animations */
+      @keyframes fadeSlide {
+        0% {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .service-card,
+      .recent-item {
+        animation: fadeSlide 0.3s ease-out;
+      }
+
+      /* mobile */
+      @media (max-width: 780px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="carwash-app" id="majimotoApp">
+      <!-- HEADER WITH ANIMATION -->
+      <div class="hero-section">
+        <div class="brand-row">
+          <div class="logo-icon">
+            <i class="fas fa-droplet"></i>
+          </div>
+          <div class="brand-text">
+            <h1>Majimoto</h1>
+            <p>
+              <i class="fas fa-map-pin"></i> Lang'ata Road, Nairobi · since 2018
+            </p>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-bubble">
+            <i class="fas fa-car"></i> 1,240+ washes
+          </div>
+          <div class="stat-bubble">
+            <i class="fas fa-star"></i> 4.9 (2.1k reviews)
+          </div>
+          <div class="stat-bubble">
+            <i class="fas fa-clock"></i> Open 7am - 7pm
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN DASHBOARD -->
+      <div class="dashboard-grid">
+        <!-- LEFT: services -->
+        <div>
+          <div class="section-title">
+            <div class="title-icon"><i class="fas fa-soap"></i></div>
+            <h2>wash & shine packages</h2>
+          </div>
+          <div class="service-grid" id="serviceGrid">
+            <!-- dynamic service cards will be rendered by js, but we keep static + JS update -->
+          </div>
+
+          <!-- Kenyan prices (KSh) -->
+          <div class="section-title" style="margin-top: 0.5rem">
+            <div class="title-icon">
+              <i class="fas fa-clock-rotate-left"></i>
+            </div>
+            <h2>recent bookings</h2>
+          </div>
+          <ul class="recent-list" id="recentBookingsList">
+            <!-- injected via JS -->
+          </ul>
+        </div>
+
+        <!-- RIGHT: booking panel + cashout -->
+        <div class="booking-panel">
+          <div class="panel-header">
+            <h3>
+              <i
+                class="fas fa-calendar-check"
+                style="margin-right: 0.4rem; color: var(--warm-clay)"
+              ></i>
+              book your spot
+            </h3>
+            <span class="badge">pay later</span>
+          </div>
+
+          <div class="form-group">
+            <label>your name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="customerName"
+              placeholder="e.g., Wanjiru"
+              value="John Kamau"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>vehicle reg</label>
+            <input
+              type="text"
+              class="form-control"
+              id="vehicleReg"
+              placeholder="Kxx xxx"
+              value="KDD 123A"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>preferred time</label>
+            <div class="time-slots" id="timeSlotsContainer">
+              <span class="time-slot" data-time="08:00">8:00 AM</span>
+              <span class="time-slot" data-time="10:00">10:00 AM</span>
+              <span class="time-slot" data-time="12:00">12:00 PM</span>
+              <span class="time-slot" data-time="14:00">2:00 PM</span>
+              <span class="time-slot" data-time="16:00">4:00 PM</span>
+            </div>
+          </div>
+
+          <!-- dynamic summary -->
+          <div class="booking-summary" id="bookingSummary">
+            <div class="summary-row">
+              <span>selected service:</span>
+              <span id="selectedServiceDisplay">none</span>
+            </div>
+            <div class="summary-row">
+              <span>price:</span> <span id="selectedPriceDisplay">KSh 0</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>total due:</span> <span id="totalDue">KSh 0</span>
+            </div>
+          </div>
+
+          <button class="book-btn" id="bookNowBtn">
+            <i class="fas fa-water" style="margin-right: 0.5rem"></i> book
+            majimoto
+          </button>
+
+          <!-- CASHPORT FEATURE (Kenyan mobile money style) -->
+          <div class="cashout-section">
+            <button class="cashout-btn" id="cashoutBtn">
+              <i class="fas fa-mobile-alt"></i> cash out via M-Pesa
+            </button>
+            <p
+              style="
+                font-size: 0.7rem;
+                margin-top: 0.7rem;
+                color: #7c6e62;
+                text-align: center;
+              "
+            >
+              withdraw earnings to your mobile money
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Majimoto Car Wash — Kenya prices (KSh)
+        const services = [
+          {
+            id: "ext",
+            name: "Exterior polish",
+            price: 450,
+            icon: "fa-spray-can-sparkles",
+            desc: "hand wash, wax, tyre shine",
+          },
+          {
+            id: "int",
+            name: "Interior deep clean",
+            price: 650,
+            icon: "fa-wind",
+            desc: "vacuum, dashboard, mats",
+          },
+          {
+            id: "full",
+            name: "Full detail",
+            price: 1200,
+            icon: "fa-gem",
+            desc: "exterior + interior + engine bay",
+          },
+          {
+            id: "prem",
+            name: "Premium ceramic",
+            price: 2500,
+            icon: "fa-crown",
+            desc: "ceramic coating, 6mo protection",
+          },
+        ];
+
+        // Kenyan counties simple list
+        let bookings = [
+          {
+            name: "James",
+            vehicle: "KCM 456B",
+            service: "Full detail",
+            time: "10:00",
+            date: new Date().toLocaleDateString(),
+          },
+          {
+            name: "Wanjiku",
+            vehicle: "KDG 789P",
+            service: "Exterior polish",
+            time: "14:00",
+            date: new Date().toLocaleDateString(),
+          },
+        ];
+
+        let selectedServiceId = "full"; // default
+        let selectedTime = "10:00";
+
+        // DOM elements
+        const serviceGrid = document.getElementById("serviceGrid");
+        const recentList = document.getElementById("recentBookingsList");
+        const selectedServiceDisplay = document.getElementById(
+          "selectedServiceDisplay",
+        );
+        const selectedPriceDisplay = document.getElementById(
+          "selectedPriceDisplay",
+        );
+        const totalDue = document.getElementById("totalDue");
+        const bookBtn = document.getElementById("bookNowBtn");
+        const cashoutBtn = document.getElementById("cashoutBtn");
+        const timeSlots = document.querySelectorAll(".time-slot");
+        const customerName = document.getElementById("customerName");
+        const vehicleReg = document.getElementById("vehicleReg");
+
+        // render service cards
+        function renderServices() {
+          let html = "";
+          services.forEach((s) => {
+            const selectedClass = selectedServiceId === s.id ? "selected" : "";
+            html += `
+                        <div class="service-card ${selectedClass}" data-service-id="${s.id}">
+                            <div class="service-icon"><i class="fas ${s.icon}"></i></div>
+                            <div class="service-name">${s.name}</div>
+                            <div class="service-price">KSh ${s.price}<small>/${s.id.includes("prem") ? "one-off" : "wash"}</small></div>
+                            <div class="service-desc">${s.desc}</div>
+                        </div>
+                    `;
+          });
+          serviceGrid.innerHTML = html;
+
+          // attach click listeners
+          document.querySelectorAll(".service-card").forEach((card) => {
+            card.addEventListener("click", (e) => {
+              const id = card.dataset.serviceId;
+              selectedServiceId = id;
+              renderServices(); // re-render to show selected border
+              updateSummary();
+            });
+          });
+        }
+
+        // update summary panel
+        function updateSummary() {
+          const service =
+            services.find((s) => s.id === selectedServiceId) || services[0];
+          selectedServiceDisplay.innerText = service.name;
+          selectedPriceDisplay.innerText = `KSh ${service.price}`;
+          totalDue.innerText = `KSh ${service.price}`;
+        }
+
+        // render recent bookings
+        function renderRecent() {
+          let items = "";
+          bookings.slice(0, 4).forEach((b) => {
+            items += `
+                        <li class="recent-item">
+                            <span><i class="fas fa-car-side"></i> ${b.vehicle} · ${b.service}</span>
+                            <span style="font-size:0.8rem; color: var(--leaf-green);">${b.time}</span>
+                        </li>
+                    `;
+          });
+          recentList.innerHTML = items;
+        }
+
+        // time slot selection
+        timeSlots.forEach((slot) => {
+          slot.addEventListener("click", () => {
+            timeSlots.forEach((s) => s.classList.remove("selected-slot"));
+            slot.classList.add("selected-slot");
+            selectedTime = slot.dataset.time;
+          });
+        });
+        // default select 10am
+        document
+          .querySelector('.time-slot[data-time="10:00"]')
+          ?.classList.add("selected-slot");
+
+        // booking action
+        bookBtn.addEventListener("click", () => {
+          const name = customerName.value.trim() || "Customer";
+          const vehicle = vehicleReg.value.trim() || "Kxx 000";
+          if (!name || !vehicle) {
+            alert("Please enter name and vehicle reg");
+            return;
+          }
+          const service =
+            services.find((s) => s.id === selectedServiceId) || services[0];
+
+          const newBooking = {
+            name: name,
+            vehicle: vehicle,
+            service: service.name,
+            time: selectedTime,
+            date: new Date().toLocaleDateString("en-KE"),
+          };
+          bookings.unshift(newBooking);
+          renderRecent();
+
+          // show confirmation (animation + alert)
+          alert(
+            `✅ Booking confirmed for ${name} at ${selectedTime}.\nTotal: KSh ${service.price}\nThank you for choosing Majimoto!`,
+          );
+        });
+
+        // cashout (M-Pesa style)
+        cashoutBtn.addEventListener("click", () => {
+          // simulate cashout / earnings withdrawal
+          alert(
+            "📱 M-Pesa withdrawal initiated.\nEnter PIN on your phone to complete cashout.",
+          );
+        });
+
+        // initialize everything
+        renderServices();
+        updateSummary();
+        renderRecent();
+
+        // extra animation (simple)
+        setInterval(() => {
+          // small heartbeat to show life (optional) — logo float already does
+        }, 2000);
+      })();
+    </script>
+  </body>
+</html>
